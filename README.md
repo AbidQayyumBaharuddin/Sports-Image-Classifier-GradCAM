@@ -35,18 +35,45 @@ Visual sports recognition requires distinguishing both athlete posture and scene
 ## Pipeline Architecture
 
 ```mermaid
-flowchart TD
-    A[Kaggle 100 Sports Dataset<br/>Train + Valid + Test Pools] --> B[Filter 5 Target Classes<br/>759 Total Images]
-    B --> C[Integrity & Exact Dedup<br/>PIL Verify + MD5 Hash]
-    C --> D[Near-Duplicate Removal<br/>64-bit pHash, Hamming ≤ 5]
-    D --> E[Visual Audit & Class Balancing<br/>Max 130 Images / Class]
-    E --> F[Stratified Split - Seed 42<br/>70% Train / 15% Val / 15% Test]
-    
-    F --> G[Track A: Supervised Learning<br/>Fine-Tuned ResNet18 - PyTorch]
-    F --> H[Track B: Unsupervised Baseline<br/>K-Means Clustering k=5 - scikit-learn]
-    
-    G --> I[Classification Metrics<br/>Accuracy, Precision, Recall, F1, CM]
-    H --> J[Clustering Metrics<br/>ARI, NMI, Silhouette, Purity]
-    G --> K[Grad-CAM Saliency Maps<br/>Target Layer4 Activations]
-    
-    I & J & K --> L[Saved Artifacts<br/>outputs/figures & outputs/metrics]
+flowchart LR
+    subgraph S1["Stage 1 · Leak-Free Curation (01)"]
+        direction TB
+        A["<b>1. Pool & Filter</b><br/>5 Sports · 759 Images"]
+        B["<b>2. Clean & Dedup</b><br/>PIL · MD5 · pHash ≤ 5"]
+        C["<b>3. Balance & Split</b><br/>Max 130/cls · 70/15/15"]
+        A --> B --> C
+    end
+
+    subgraph S2["Stage 2 · Modeling (02 & 03)"]
+        direction TB
+        D["<b>Supervised: ResNet18</b><br/>Fine-Tuned CNN"]
+        E["<b>Unsupervised: K-Means</b><br/>k = 5 Cluster Alignment"]
+    end
+
+    subgraph S3["Stage 3 · Evaluation & XAI (02–04)"]
+        direction TB
+        F["<b>Classification Metrics</b><br/>Acc · F1 · Confusion Matrix"]
+        G["<b>Grad-CAM Saliency</b><br/>Layer4 Visual Attribution"]
+        H["<b>Clustering Metrics</b><br/>ARI · NMI · Silhouette · Purity"]
+    end
+
+    C --> D
+    C --> E
+    D --> F
+    D --> G
+    E --> H
+
+    style S1 fill:transparent,stroke:#64748b,stroke-dasharray:4 4
+    style S2 fill:transparent,stroke:#64748b,stroke-dasharray:4 4
+    style S3 fill:transparent,stroke:#64748b,stroke-dasharray:4 4
+
+    classDef curation fill:#0f172a,stroke:#38bdf8,stroke-width:1.5px,color:#f8fafc
+    classDef sup fill:#1e1b4b,stroke:#818cf8,stroke-width:1.5px,color:#f8fafc
+    classDef unsup fill:#064e3b,stroke:#34d399,stroke-width:1.5px,color:#f8fafc
+    classDef xai fill:#3b0764,stroke:#c084fc,stroke-width:1.5px,color:#f8fafc
+
+    class A,B,C curation
+    class D,F sup
+    class E,H unsup
+    class G xai
+```
