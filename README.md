@@ -35,30 +35,31 @@ Visual sports recognition requires distinguishing both athlete posture and scene
 ## Pipeline Architecture
 
 ```mermaid
-flowchart LR
-    subgraph S1["Stage 1 · Leak-Free Curation (01)"]
-        direction TB
-        A["<b>1. Pool & Filter</b><br/>5 Sports · 759 Images"]
-        B["<b>2. Clean & Dedup</b><br/>PIL · MD5 · pHash ≤ 5"]
-        C["<b>3. Balance & Split</b><br/>Max 130/cls · 70/15/15"]
+%%{init: {'flowchart': {'padding': 14, 'nodeSpacing': 28, 'rankSpacing': 38}}}%%
+flowchart TB
+    subgraph S1["Stage 1 · Leak-Free Data Curation (Notebook 01)"]
+        direction LR
+        A["1. Pool & Filter<br/>5 Sport Classes<br/>759 Raw Images"]
+        B["2. Clean & Dedup<br/>PIL Verification<br/>MD5 & pHash ≤ 5"]
+        C["3. Cap & Split<br/>Max 130 / Class<br/>647 Clean Images<br/>70/15/15 Split"]
         A --> B --> C
     end
 
-    subgraph S2["Stage 2 · Modeling (02 & 03)"]
-        direction TB
-        D["<b>Supervised: ResNet18</b><br/>Fine-Tuned CNN"]
-        E["<b>Unsupervised: K-Means</b><br/>k = 5 Cluster Alignment"]
+    subgraph S2["Stage 2 · Model Training (Notebooks 02 & 03)"]
+        direction LR
+        D["Supervised CNN<br/>ResNet18<br/>ImageNet Weights<br/>5-Class Head"]
+        E["Unsupervised<br/>K-Means (k = 5)<br/>Label-Free Fit<br/>Label Alignment"]
     end
 
-    subgraph S3["Stage 3 · Evaluation & XAI (02–04)"]
-        direction TB
-        F["<b>Classification Metrics</b><br/>Acc · F1 · Confusion Matrix"]
-        G["<b>Grad-CAM Saliency</b><br/>Layer4 Visual Attribution"]
-        H["<b>Clustering Metrics</b><br/>ARI · NMI · Silhouette · Purity"]
+    subgraph S3["Stage 3 · Evaluation & XAI (Notebooks 02–04)"]
+        direction LR
+        F["Classifier Eval<br/>Accuracy & F1<br/>Precision/Recall<br/>Confusion Matrix"]
+        G["Grad-CAM XAI<br/>Layer4 Gradients<br/>Saliency Maps<br/>Error Inspection"]
+        H["Clustering Eval<br/>ARI & NMI<br/>Silhouette Score<br/>Cluster Purity"]
     end
 
-    C --> D
-    C --> E
+    S1 --> D
+    S1 --> E
     D --> F
     D --> G
     E --> H
