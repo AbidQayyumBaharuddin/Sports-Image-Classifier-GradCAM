@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# big downloads and model weights
+kaggle_download/
+*.zip
+outputs/models/
+*.pt
+*.pth
+.ipynb_checkpoints/
