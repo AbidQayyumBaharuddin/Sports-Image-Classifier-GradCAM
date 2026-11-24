@@ -1,0 +1,8 @@
+selection_id,path,true_label,pred_label,correct,confidence,prob_archery,prob_basketball,prob_snow_boarding,prob_swimming,prob_weightlifting,group
+1,data/split/test/swimming/train_004.jpg,swimming,swimming,True,0.9991111,4.954659e-05,0.00072552555,2.6471536e-05,0.9991111,8.7325876e-05,correct
+2,data/split/test/archery/train_067.jpg,archery,archery,True,0.9985838,0.9985838,0.00080169656,0.00018385446,0.00030940122,0.000121322366,correct
+3,data/split/test/weightlifting/train_099.jpg,weightlifting,weightlifting,True,0.99816114,0.0006044146,0.0010624856,5.4326083e-05,0.00011752914,0.99816114,correct
+4,data/split/test/snow_boarding/train_091.jpg,snow_boarding,snow_boarding,True,0.99593973,0.0016877186,0.0020491863,0.99593973,0.00014429924,0.00017906955,correct
+5,data/split/test/snow_boarding/train_046.jpg,snow_boarding,archery,False,0.5166712,0.5166712,0.1599813,0.2974912,0.015705109,0.010151202,misclassified
+6,data/split/test/basketball/train_085.jpg,basketball,archery,False,0.5000397,0.5000397,0.39464888,0.007462953,0.0076255193,0.09022296,misclassified
+7,data/split/test/swimming/train_010.jpg,swimming,basketball,False,0.41043425,0.05633649,0.41043425,0.04021726,0.31612933,0.17688274,misclassified

@@ -1,0 +1,8 @@
+id,group,true,pred,confidence,focus_area_pct,border_share,peak_xy,top3
+1,correct,swimming,swimming,0.999,28.9,0.159,"(80, 143)",swimming 1.00; basketball 0.00; weightlifting 0.00
+2,correct,archery,archery,0.999,28.7,0.157,"(112, 143)",archery 1.00; basketball 0.00; swimming 0.00
+3,correct,weightlifting,weightlifting,0.998,29.1,0.305,"(47, 79)",weightlifting 1.00; basketball 0.00; archery 0.00
+4,correct,snow_boarding,snow_boarding,0.996,41.3,0.228,"(175, 79)",snow_boarding 1.00; basketball 0.00; archery 0.00
+5,misclassified,snow_boarding,archery,0.517,17.0,0.443,"(208, 79)",archery 0.52; snow_boarding 0.30; basketball 0.16
+6,misclassified,basketball,archery,0.5,15.6,0.154,"(143, 112)",archery 0.50; basketball 0.39; weightlifting 0.09
+7,misclassified,swimming,basketball,0.41,11.7,0.123,"(144, 111)",basketball 0.41; swimming 0.32; weightlifting 0.18
