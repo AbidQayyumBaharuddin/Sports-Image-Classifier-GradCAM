@@ -1,0 +1,14 @@
+python: 3.13.18
+numpy: 2.4.6
+pandas: 2.2.3
+scipy: 1.16.3
+scikit-learn: 1.6.1
+matplotlib: 3.10.0
+pillow: 11.3.0
+torch: 2.14.1+cpu
+torchvision: 0.29.1+cpu
+device: cpu
+seed: 42
+feature extractor: ResNet-18 ImageNet (IMAGENET1K_V1), fc=Identity, 512-d
+PCA components: 50
+KMeans: n_init=10, random_state=42, k range 2..10
