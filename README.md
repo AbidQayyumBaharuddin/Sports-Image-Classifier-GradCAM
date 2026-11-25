@@ -317,7 +317,6 @@ Before running Notebook 04, verify that `outputs/models/best_model.pth` and `out
 - K. He, X. Zhang, S. Ren and J. Sun, [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385), CVPR 2016.
 - R. R. Selvaraju et al., [Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization](https://arxiv.org/abs/1610.02391), ICCV 2017.
 - [PyTorch](https://pytorch.org/) · [torchvision](https://docs.pytorch.org/vision/) · [scikit-learn](https://scikit-learn.org/) · [Shields.io](https://shields.io/).
-- README organization inspired by [Best-README-Template](https://github.com/othneildrew/Best-README-Template).
 
 **Project context:** SAIA 2113 — Machine Learning, Faculty of Artificial Intelligence, Universiti Teknologi Malaysia. This repository is an academic project. The dataset license is distinct from the source-code license; no source-code license is asserted here. The banner is AI-generated promotional artwork; the result gallery contains actual supplied notebook outputs (resized for display). The dataset strip uses crops from the visual inspection sheets.
 
