@@ -229,3 +229,14 @@ outputs/models/
 *.pt
 *.pth
 .ipynb_checkpoints/
+
+# Local dataset rebuilds and credentials
+curation/
+kaggle.json
+.kaggle/
+.env.*
+!.env.example
+.netrc
+_netrc
+*.pem
+*.key
